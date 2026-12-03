@@ -221,7 +221,7 @@ const homeassistantDeployment = new k8s.apps.v1.Deployment(
           containers: [
             {
               name: "homeassistant",
-              image: "ghcr.io/home-assistant/home-assistant:2026.11",
+              image: "ghcr.io/home-assistant/home-assistant:2026.12",
               ports: [
                 {
                   containerPort: 8123,
