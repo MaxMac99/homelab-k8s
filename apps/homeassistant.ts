@@ -338,7 +338,7 @@ const matterServerDeployment = new k8s.apps.v1.Deployment(
           initContainers: [
             {
               name: "chown-data",
-              image: "docker.io/library/alpine:3.24",
+              image: "docker.io/library/alpine:3.25",
               command: ["chown", "-R", "1000:1000", "/data"],
               securityContext: { runAsUser: 0, runAsGroup: 0 },
               volumeMounts: [
