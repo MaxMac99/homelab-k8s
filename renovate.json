@@ -41,11 +41,10 @@
       "automerge": true
     },
     {
-      "description": "Track paperless-ngx pre-releases (v3 beta) in their own PR, automerged including majors; the reviewer ping below is the notification channel.",
+      "description": "paperless-ngx in its own PR, automerged including majors; the reviewer ping below is the notification channel. Stable releases only on purpose: Renovate's docker versioning compares only tags with the same suffix, so a pin like 3.0.0-beta.rc1 never saw 3.0.0 or later and sat five minor releases behind with no PR.",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/paperless-ngx/paperless-ngx"],
-      "groupName": "paperless prereleases",
-      "ignoreUnstable": false,
+      "groupName": "paperless",
       "automerge": true,
       "reviewers": ["MaxMac99"]
     },
