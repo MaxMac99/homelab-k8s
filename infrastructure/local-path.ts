@@ -175,7 +175,7 @@ const deployment = new k8s.apps.v1.Deployment(
           containers: [
             {
               name: "local-path-provisioner",
-              image: "rancher/local-path-provisioner:v0.0.38",
+              image: "rancher/local-path-provisioner:v0.0.39",
               imagePullPolicy: "IfNotPresent",
               command: [
                 "local-path-provisioner",
