@@ -82,7 +82,7 @@ const OPENCODE_VERSION = "2.5.1";
 // Commit des setup-Repos, aus dem `bootstrap.sh` die opencode-Config
 // (Skills, Commands, Agents, AGENTS.md, Permissions) baut — dieselbe wie auf
 // dem Mac (modules/apps/opencode/core.nix). Renovate hebt ihn nachts.
-const SETUP_REV = "6d3b271eda6f9112f4a6e55642d3cfe6c95c810d";
+const SETUP_REV = "be89707485e025f15315b6a00f554191d7c5a77d";
 
 // devcontainers/base bringt den Nutzer `vscode` (uid 1000) mit
 // passwortlosem sudo, git, curl und xz mit — alles, was die Installer
