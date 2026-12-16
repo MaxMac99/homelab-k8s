@@ -449,7 +449,7 @@ const paperlessDeployment = new k8s.apps.v1.Deployment(
           containers: [
             {
               name: "paperless",
-              image: "ghcr.io/paperless-ngx/paperless-ngx:3.6.0",
+              image: "ghcr.io/paperless-ngx/paperless-ngx:3.6.1",
               ports: [
                 {
                   containerPort: 8000,
