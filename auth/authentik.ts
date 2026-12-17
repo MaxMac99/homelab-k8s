@@ -291,7 +291,7 @@ const authentikServer = new k8s.apps.v1.Deployment(
           containers: [
             {
               name: "authentik",
-              image: "ghcr.io/goauthentik/server:2026.11.0",
+              image: "ghcr.io/goauthentik/server:2026.11.1",
               command: ["ak", "server"],
               env: authentikEnv,
               ports: [
@@ -368,7 +368,7 @@ const authentikWorker = new k8s.apps.v1.Deployment(
           containers: [
             {
               name: "authentik",
-              image: "ghcr.io/goauthentik/server:2026.11.0",
+              image: "ghcr.io/goauthentik/server:2026.11.1",
               command: ["ak", "worker"],
               env: authentikEnv,
               volumeMounts: [
