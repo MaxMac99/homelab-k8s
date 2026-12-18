@@ -105,7 +105,7 @@ import { haMcpUrl } from "./ha-mcp";
 // manager. Kept out of the `image:` line on purpose: the generic image regex
 // would read `main@sha256:…` as the version.
 const MEALS_DIGEST =
-  "sha256:d94849211f01672d1fd0e94fa4d0420d18139a1dc4d7808f4d0dd8058dd9f29b";
+  "sha256:1d8407ca55545edef0191e8ffb6ee2ceead3350546e72aaebf443e0d07a3226c";
 
 // Digest of ghcr.io/maxmac99/meals-agent:main, the chat's agent sidecar.
 // Written by the fork's agent-image.yml rollout job (a sed over exactly this
