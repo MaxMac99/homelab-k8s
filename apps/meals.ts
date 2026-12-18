@@ -120,7 +120,7 @@ const MEALS_DIGEST =
 // file creates none of the agent's resources and sets no AGENT_* env, so it can
 // be merged and deployed before the image exists.
 const MEALS_AGENT_DIGEST =
-  "sha256:372023ac9c3214270ffa8554460567adad39f0a32bedc99fbce7585f8172e7bc";
+  "sha256:9d1f838fd2591eec312112cc66b8fac58e4cdd1721a9f124d4592494a05f259b";
 const agentEnabled = !/^sha256:0{64}$/.test(MEALS_AGENT_DIGEST);
 
 const config = new pulumi.Config();
