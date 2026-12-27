@@ -273,7 +273,7 @@ if [ ! -e ${home}/.nix-profile ]; then
 fi
 . ${home}/.nix-profile/etc/profile.d/nix.sh
 
-for entry in node:nodejs_24 gh:gh direnv:direnv rg:ripgrep jq:jq kubectl:kubectl; do
+for entry in node:nodejs_24 gh:gh direnv:direnv rg:ripgrep jq:jq kubectl:kubectl python3:python3; do
   command -v "\${entry%%:*}" >/dev/null || nix profile install "nixpkgs#\${entry#*:}"
 done
 [ -e ${home}/.nix-profile/share/nix-direnv ] || nix profile install nixpkgs#nix-direnv
