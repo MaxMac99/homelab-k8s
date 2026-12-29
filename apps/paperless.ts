@@ -645,7 +645,16 @@ const paperlessDeployment = new k8s.apps.v1.Deployment(
             {
               name: "metrics-exporter",
               image: "ghcr.io/hansmi/prometheus-paperless-exporter:v0.0.10",
-              args: ["--web.listen-address=:9999"],
+              // ⚠️ Every standard collector except `task`. That one exports
+              // five series per task ever run, and Paperless v3 records every
+              // scheduled run and never deletes any: by 2026-12-29 it was
+              // 26k tasks, ~131k series (31% of Prometheus' head), and the
+              // exporter was OOM-killed several times a day. Raising the
+              // memory limit only postpones that.
+              args: [
+                "--web.listen-address=:9999",
+                "--collectors=tag,correspondent,document_type,storage_path,log,group,user,document,status,statistics",
+              ],
               env: [
                 {
                   name: "PAPERLESS_URL",
