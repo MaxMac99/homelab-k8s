@@ -832,6 +832,31 @@ const grafana = new k8s.helm.v3.Chart("grafana", {
                 description:
                   "The kernel memory cgroup or the kernel itself killed a process on {{ $labels.instance }}. Find the victim in the journal: `journalctl -k --since -15m | grep -i oom`. maxdata carried 101 lifetime OOM kills before this alert existed.",
               }),
+              // A host service in a crashloop. ionos's k3s restarted 30 437
+              // times between 2026-11-18 and 2026-11-25 while the node stayed
+              // Ready, so nothing at the Kubernetes level could notice. That
+              // was ~45 restarts per 15 minutes; more than 3 catches much
+              // slower loops while a deploy or a single crash stays quiet.
+              //
+              // ⚠️ The job matcher is load-bearing: the DaemonSet is scraped a
+              // second time as `kubernetes-service-endpoints`, with an IP as
+              // `instance`, and without it every alert would fire twice.
+              //
+              // `for: 0m` because the 15-minute window already is the delay.
+              // Filtered in PromQL rather than via `threshold`, so Grafana
+              // tracks only offending services and not every unit on every
+              // node; "no series" is therefore the healthy state.
+              promAlert({
+                uid: "systemd-service-restarting",
+                title: "SystemdServiceRestarting",
+                expr: 'increase(node_systemd_service_restart_total{job=~"node-exporter|maxdata"}[15m]) > 3',
+                for: "0m",
+                severity: "warning",
+                summary:
+                  "{{ $labels.name }} on {{ $labels.instance }} restarted more than 3 times in 15 minutes",
+                description:
+                  "systemd keeps restarting {{ $labels.name }} on {{ $labels.instance }}. Find out why it exits: `journalctl -u {{ $labels.name }} --since -15m`. For k3s, the node can stay Ready and its pods can keep their old status the whole time, so do not trust `kubectl get nodes` here.",
+              }),
               // unpoller exports this counter every time a controller fetch
               // fails. It earned its place the hard way: the poller failed to
               // authenticate from 2026-09-05 (UOS Server migration never
