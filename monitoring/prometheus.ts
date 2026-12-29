@@ -243,6 +243,26 @@ const prometheus = new k8s.helm.v3.Chart("prometheus", {
     // `NoSchedule / Exists`, not because anything here asked for it.
     "prometheus-node-exporter": {
       enabled: true,
+      // systemd collector with restart counters, for SystemdServiceRestarting
+      // (grafana.ts). ionos's k3s crashlooped 30 437 times between 2026-11-18
+      // and 2026-11-25 while the node stayed Ready and every pod on it kept
+      // its old status — the restart counter is the one place that shape is
+      // visible. The collector talks to systemd over the host's system bus,
+      // hence the socket mount. maxdata's native exporter gets the same flags
+      // from NixOS (setup: hosts/nixos/maxdata/monitoring.nix).
+      extraArgs: [
+        "--collector.systemd",
+        "--collector.systemd.enable-restarts-metrics",
+        "--collector.systemd.unit-include=.+\\.service",
+      ],
+      extraHostVolumeMounts: [
+        {
+          name: "dbus",
+          hostPath: "/run/dbus",
+          mountPath: "/var/run/dbus",
+          readOnly: true,
+        },
+      ],
       // ⚠️ Skip maxdata. It already runs a **native** node_exporter on 9100
       // from NixOS (hosts/nixos/maxdata/monitoring.nix), and this DaemonSet
       // uses host networking, so both cannot bind: the pod crash-loops with
