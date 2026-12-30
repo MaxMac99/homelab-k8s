@@ -222,6 +222,30 @@ const homeassistantDeployment = new k8s.apps.v1.Deployment(
             {
               name: "homeassistant",
               image: "ghcr.io/home-assistant/home-assistant:2026.12.4",
+              // ⚠️ Temporary patch for the iCloud integration; remove it once
+              // home-assistant/core#200332 is in the running release.
+              //
+              // The integration passes `refresh_interval=None`, which turns
+              // off pyicloud's Find My keep-alive. Apple drops the idle
+              // session between the 30-minute polls, so every poll logs in
+              // again until Apple demands 2FA. Here that happened about 8
+              // hours after each start, and iCloud then stayed dead until the
+              // next restart. 300 s keeps the session alive without locating
+              // the devices.
+              //
+              // Once upstream changes that line, sed matches nothing and this
+              // only logs. `exec` because the image's /init (s6) must be PID 1.
+              command: [
+                "/bin/sh",
+                "-c",
+                `f=/usr/src/homeassistant/homeassistant/components/icloud/account.py
+if grep -q 'refresh_interval=None,' "$f"; then
+  sed -i 's/refresh_interval=None,/refresh_interval=300,/' "$f" && echo 'icloud keep-alive patch: applied'
+else
+  echo 'icloud keep-alive patch: nothing to patch, remove it from apps/homeassistant.ts'
+fi
+exec /init`,
+              ],
               ports: [
                 {
                   containerPort: 8123,
