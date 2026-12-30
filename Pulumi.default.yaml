@@ -16,7 +16,7 @@ config:
   k8s-resources:unpoller-password:
     secure: AAABAMI+Wyzw4bM9YtQzInFwPkjix0gnhUFC6l/0LisL2lqsNlQXs4nRb7Q8R5lWwwIe
   k8s-resources:homeassistant-prometheus-token:
-    secure: AAABAIl6sXs/lXm8jYZ+J7x8d2GvX4qXwWqyaCef9S2Z/RnKT2+MG0ucwi07meNGNw+HMM8efI/13jNLNGfOHkDL/2D9QNEGAvggwwsgnKhPpjNX1hL6agb2VKe2m9cii4ON6pDgmuO6z/c/1XVV067Bxjn2wfO6t6eI597O2ds1s1h3xxrDkpekBQbK1kMG4lz0muyuYNcRB4CeZ5Su8beI8w3wqYd1mflWvX4Wu5G0jEInHshtHlLl/6k8PqF0JWIm1UNoKj73wA9ZARW+vFL8WdFzmGQ=
+    secure: AAABAGu/QXp7PI7bPRK+Ar2m88IeeMddtO/g2o9d1IudThNntZQpb8+epHdnlBZ8yQrHm8cGTF5A4zDBZXFBxqaCds46FYbEXJB5XdgHKdzW+I2ZdD/7/+yNigVoFYPycC2EXv5KDTimZ0kKImehKyKnXMOje0mXHExYVctydvnn/oFWj0ZzFesyAOZ/CtE3uvsZOQCb7pFyqW0wXRc6kRepXselhMqNXlQnNGa0a6oLNIR9JDZSkx5dry/sz5NMJ1PYiIqmySxWs05A8Ub9d4g36WGzMMk=
   k8s-resources:githubPat:
     secure: AAABAHkiar7BxB0zi3x9ueiWnEsghrqRYFTUpARqPTayOfCKN13oCjsdBdEwKg2tAzB2PASxwD2dTg4yw0kRlS2yqqmajVGZ
   k8s-resources:deadmans-switch-ping-url:
