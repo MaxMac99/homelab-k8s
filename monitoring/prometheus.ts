@@ -246,6 +246,19 @@ const prometheus = new k8s.helm.v3.Chart("prometheus", {
     // has not fired.
     "prometheus-pushgateway": {
       enabled: true,
+      // ⚠️ Without a persistence file, every restart of this pod forgets the
+      // backup timestamps, and PostgresBackupStale fires critical for all
+      // databases until the next nightly run although the dumps are fine
+      // (2026-12-30, maxdata reboot). Both halves are needed: the volume alone
+      // stores nothing unless the flag points into it.
+      extraArgs: ["--persistence.file=/data/pushgateway.data"],
+      persistentVolume: {
+        enabled: true,
+        storageClass: "local-path",
+        size: "1Gi",
+      },
+      // Pinned for the same reason as the server above.
+      nodeSelector: onNode(MAXDATA),
     },
 
     // Node Exporter - collects node-level metrics

@@ -866,14 +866,20 @@ const grafana = new k8s.helm.v3.Chart("grafana", {
               // because a poller's /metrics endpoint stays alive and serves
               // only self-metrics while its fetches fail. This alert is what
               // makes that shape visible.
+              //
+              // The poller tries once a minute, so > 10 in 15 minutes means it
+              // is failing nearly all the time. `> 0` paged on every restart
+              // of the controller: UniFi updates its Network app itself after
+              // each start, and that whole sequence cost 6 failures on
+              // 2026-12-30.
               promAlert({
                 uid: "unpoller-refresh-failing",
                 title: "UnpollerRefreshFailing",
-                expr: "increase(unpoller_prometheus_refresh_failures_total[30m]) > 0",
+                expr: "increase(unpoller_prometheus_refresh_failures_total[15m]) > 10",
                 for: "0m",
                 severity: "warning",
                 summary:
-                  "unpoller failed {{ $values.A }} controller refreshes in 30 minutes",
+                  "unpoller failed {{ $values.A }} controller refreshes in 15 minutes",
                 description:
                   "The poller cannot fetch from the UniFi controller — unifi dashboards are silently going stale. Check `kubectl logs -n monitoring deploy/unpoller` for the failure shape: 429 means the controller's login-attempt limit (scale the poller to 0 and let it cool); 403 means the credentials/API key are rejected. Note the Deployment stays 1/1 while this fires — the /metrics endpoint lives even when every controller fetch fails.",
               }),
