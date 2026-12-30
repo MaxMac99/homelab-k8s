@@ -44,6 +44,19 @@ const prometheus = new k8s.helm.v3.Chart("prometheus", {
         obj.metadata.annotations["pulumi.com/skipAwait"] = "true";
       }
     },
+    // A changed scrape config or alert rule replaces this ConfigMap, whose name
+    // the chart fixes, so it has to be deleted first. The provider already
+    // plans it in that order today; this makes it explicit, as in grafana.ts
+    // and alloy.ts. `pulumi preview` prints `configmaps "prometheus-server"
+    // already exists` either way.
+    (obj: any, opts: pulumi.CustomResourceOptions) => {
+      if (
+        obj.kind === "ConfigMap" &&
+        obj.metadata?.name === "prometheus-server"
+      ) {
+        opts.deleteBeforeReplace = true;
+      }
+    },
   ],
   values: {
     // Prometheus server configuration
@@ -381,6 +394,47 @@ const prometheus = new k8s.helm.v3.Chart("prometheus", {
             bearer_token_file:
               "/etc/prometheus/secrets/homeassistant-prometheus-token/token",
             scrape_interval: "30s",
+          },
+          // MetalLB controller and speakers.
+          //
+          // The endpoint authenticates with a TokenReview and authorizes
+          // `get /metrics`, which the prometheus-server ClusterRole already
+          // grants. ⚠️ `insecure_skip_verify` because each pod generates its own
+          // self-signed certificate, valid only for 127.0.0.1.
+          {
+            job_name: "metallb",
+            scheme: "https",
+            bearer_token_file:
+              "/var/run/secrets/kubernetes.io/serviceaccount/token",
+            tls_config: { insecure_skip_verify: true },
+            kubernetes_sd_configs: [
+              { role: "pod", namespaces: { names: ["metallb-system"] } },
+            ],
+            relabel_configs: [
+              {
+                source_labels: ["__meta_kubernetes_pod_container_port_name"],
+                action: "keep",
+                regex: "metricshttps",
+              },
+              {
+                source_labels: [
+                  "__meta_kubernetes_pod_label_app_kubernetes_io_component",
+                ],
+                target_label: "component",
+              },
+              {
+                source_labels: ["__meta_kubernetes_namespace"],
+                target_label: "namespace",
+              },
+              {
+                source_labels: ["__meta_kubernetes_pod_name"],
+                target_label: "pod",
+              },
+              {
+                source_labels: ["__meta_kubernetes_pod_node_name"],
+                target_label: "node",
+              },
+            ],
           },
           // Kube-state-metrics - cluster state metrics
           {

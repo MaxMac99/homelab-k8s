@@ -18,9 +18,12 @@ const metallb = new k8s.helm.v3.Release("metallb", {
     repo: "https://metallb.github.io/metallb",
   },
   values: {
-    // Enable Prometheus metrics scraping via pod annotations
+    // Scraped by the dedicated `metallb` job in monitoring/prometheus.ts, not
+    // via pod annotations: the metrics endpoint is HTTPS with a self-signed
+    // certificate and requires a bearer token, and the generic
+    // `kubernetes-pods` job sends no token.
     prometheus: {
-      scrapeAnnotations: true,
+      scrapeAnnotations: false,
       metricsPort: 7472,
     },
     speaker: {
