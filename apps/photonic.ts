@@ -64,7 +64,7 @@ import {
 // PHOTONIC_DIGEST manager. Kept out of the `image:` line on purpose: the
 // generic image regex would read `main@sha256:…` as the version.
 const PHOTONIC_DIGEST =
-  "sha256:e354bf6e6add87a54b64c9d75ed1749c0cb871e8f09c3a18f19ad73b9e0bb831";
+  "sha256:71cdf22d1fcd5014003ba267009b9f8837757c63b248fd7420cde2c1350d38ac";
 
 const photonicHost = "photonic.mvissing.de";
 const oidcClientId = "photonic";
